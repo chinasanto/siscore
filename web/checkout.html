@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>确认订阅 · SI 量化决策工具</title><link rel="icon" href="/logo.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#173050;font:15px/1.6 system-ui,"PingFang SC",sans-serif}
+nav,main{width:min(94%,960px);margin:auto}header{background:white;border-bottom:1px solid #dce4f1}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:64px}
+a{color:#1854a6;text-decoration:none}a:hover{text-decoration:underline}nav a:first-child{font-size:17px;font-weight:650;color:#173050}
+h1{font-size:32px;margin:34px 0 16px}h2,p{margin:0}h2{font-size:20px}p,small{color:#516680}small{font-size:13px}#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+#tabs a{background:#fff;color:#425a75;border:1px solid #d5e0ef;text-align:center;padding:10px;border-radius:10px;font-weight:600}
+#tabs a[aria-current]{background:#e7f0ff;color:#174c9d;border-color:#285eb1;box-shadow:inset 0 0 0 1px #285eb1}
+#layout{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:start}
+section,dialog{padding:26px;border:1px solid #dae3f0;background:white;border-radius:16px;min-width:0}
+.hero{background:linear-gradient(145deg,#214d91,#112f58);color:white;border-radius:16px 16px 0 0;margin:-27px -27px 20px;padding:24px 26px}
+.hero p{color:#dbe8fa}.hero strong{font-size:30px;letter-spacing:-.6px}.hero h2{font-size:23px}
+ul{list-style:none;padding:0;margin:14px 0 20px}li{padding:6px 0}li:before{content:"✓";color:#197451;font-weight:bold;margin-right:10px}
+dl{margin:12px 0}dl div{display:flex;gap:10px;justify-content:space-between;padding:9px 0}dt{color:#58708b;flex:none}dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.total{border-top:1px solid #e1e7ef;padding:14px 0;font-weight:650}.total b{font-size:26px}
+.notice{padding:12px 14px;background:#f0f5fd;font-size:14px;color:#36587f;border-radius:10px;margin-bottom:14px;overflow-wrap:anywhere}
+button,.cta{display:block;width:100%;padding:12px;border:none;border-radius:9px;color:white;background:#2055aa;font:600 15px/1.5 system-ui;text-align:center;cursor:pointer;margin:10px 0}
+button:disabled{opacity:.55;cursor:wait}.alt{background:#eaf0fa;color:#1c4a91}button:hover,.cta:hover{filter:brightness(.95);text-decoration:none}
+label{display:flex;align-items:center;gap:8px;border:1px solid #d8e2f0;border-radius:8px;margin:10px 0;padding:10px;cursor:pointer}label:has(:checked){border-color:#2055aa;background:#f1f6ff}
+#msg:not(:empty){color:#913e15;background:#fff1db;border-radius:10px;padding:14px;margin:10px 0}
+dialog{width:min(94%,390px);text-align:center;color:inherit}dialog::backdrop{background:#10294c99}dialog img{width:235px;max-width:100%;margin:12px 0}footer{padding:20px 0 50px}
+@media(max-width:740px){#layout{display:flex;flex-direction:column;gap:15px}section{width:100%;padding:18px}.hero{margin:-19px -19px 16px;padding:18px}h1{font-size:26px;margin:18px 0 12px}#tabs{gap:5px;margin-bottom:14px}#tabs a{padding:9px 0;font-size:14px}li{padding:3px 0}ul{margin:6px 0 10px}.hero strong{font-size:25px}nav{height:54px}nav a:first-child{font-size:15px}body{font-size:14px}}
+</style></head>
+<body><header><nav><a href="/pricing.html">← 订阅方案</a><a href="/membership.html">我的订阅</a></nav></header>
+<main><h1 id="heading">确认订阅</h1><div id="tabs"></div><div id="msg" role="alert"></div>
+<div id="layout"><section><div class="hero"><div class="row"><h2 id="tier"></h2><strong id="cost"></strong></div><p id="tag"></p></div>
+<h2>方案权益</h2><ul id="features"></ul><a href="/pricing.html#details">对比全部 71 项计划权益 →</a></section>
+<section id="summary" aria-live="polite">正在核对订阅信息…</section></div>
+<footer><small>单次订阅一个月，不自动扣款。已生效的周期保留至到期。所有时间均为北京时间。</small></footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),names={standard:'标准版',plus:'Plus',pro:'Pro',institution:'机构版'},labels={wx:'微信支付',ali:'支付宝'};
+const features={
+ standard:['日常看盘','全部品种行情与每日综合评分','多空方向、趋势与关键价位','宏观环境总览与精选案例'],
+ plus:['个人交易与复盘','标准版全部功能','评分变化与单品种风险预算','单品种回测、历史回放与复盘笔记'],
+ pro:['多品种策略研究','Plus 全部功能','参数热力图、组合回测与样本外验证','组合风险与宏观联合分析'],
+ institution:['团队投研','Pro 全部功能','5 个席位，含 1 个主账号和 4 个成员','主账号可添加和移除已注册成员']
+};
+const plan=new URLSearchParams(location.search).get('plan'),money=f=>'¥'+(f/100).toFixed(2).replace(/\.00$/,''),time=t=>new Date(t*1000).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
+let q,user,busy=false;
+const summary=$('summary'),msg=$('msg');
+async function request(path,data){
+ const r=await fetch('/api/'+path,{cache:'no-store',...(data?{method:'POST',headers:{'Content-Type':'application/json','X-CTA-User':String(q.uid)},body:JSON.stringify(data)}:{})});
+ const v=await r.json();if(!r.ok)throw Error(v.error||'请求失败，请刷新重试');return v
+}
+function bind(id,fn){$(id).onclick=async()=>{
+ if(busy)return;busy=true;msg.textContent='';$(id).disabled=true;
+ try{await fn()}catch(e){msg.textContent=e.message;msg.scrollIntoView({block:'center'})}finally{if($(id))$(id).disabled=false;busy=false}
+}}
+function link(href,label,alt=false){return '<a class="cta '+(alt?'alt':'')+'" href="'+href+'">'+label+'</a>'}
+function row(label,value){return '<div><dt>'+label+'</dt><dd>'+value+'</dd></div>'}
+function planUrl(k){return '/checkout.html?plan='+k}
+function note(s){return '<p class="notice">'+s+'</p>'}
+function button(id,s,cls=''){return '<button id="'+id+'" class="'+cls+'">'+s+'</button>'}
+async function save(){if(!q.draft)q.draft=(await request('billing/draft',{plan})).oid;return q.draft}
+function openPay(result){
+ if(result.action!=='https://api.ndow.cn/submit.php'||!result.fields?.sign||result.fields.out_trade_no!==result.oid)throw Error('支付参数异常，请刷新订单');
+ const form=document.createElement('form');form.method='POST';form.action=result.action;form.acceptCharset='UTF-8';
+ for(const [k,v] of Object.entries(result.fields)){
+  const input=document.createElement('input');input.type='hidden';input.name=k;input.value=v;form.append(input)
+ }
+ document.body.append(form);msg.textContent='正在前往易联达收银台…';HTMLFormElement.prototype.submit.call(form)
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+async function show(){
+ if(!Object.hasOwn(names,plan)){location.replace('/pricing.html');return}
+ $('tabs').innerHTML=Object.keys(names).map(k=>'<a href="'+planUrl(k)+'" '+(k===plan?'aria-current="page"':'')+'>'+names[k]+'</a>').join('');
+ const [quote,account]=await Promise.all([request('billing/quote?plan='+plan),request('account')]);
+ q=quote;user=account;
+ if(q.uid!==user.uid)throw Error('登录状态已变更，请刷新。');
+ $('tier').textContent=q.name;$('tag').textContent=features[plan][0];$('cost').textContent=q.fen?money(q.fen)+' / 月':'免费';
+ document.title=q.name+' · SI 订阅确认';
+ $('features').innerHTML=[...features[plan].slice(1),'策略收藏 '+q.cap+' 个',...(q.fen?['每日回测 '+q.tests+' 次，全市场扫描'+(q.scans?'每日 '+q.scans+' 次':'不限次数')]:[])].map(s=>'<li>'+s+'</li>').join('');
+ const login='/?subscribe='+plan+'#account';
+ if(!q.fen){
+  $('heading').textContent='使用标准版';
+  summary.innerHTML='<h2>免费使用</h2><p>无需支付，无到期日。登录后可跨设备同步个人设置。</p>'+(q.currentEnd?note('当前为 '+names[q.current]+'，到期后如不续订将自动回到标准版。此操作不会取消现有会员。'):'')+link('/','进入全部品种评分')+(!q.uid?link(login,'登录或注册',true):link('/membership.html','查看我的订阅',true));return
+ }
+ const title=q.current===plan?'续订 '+q.name:q.deferred?'下一周期订阅 '+q.name:'订阅 '+q.name;
+ $('heading').textContent=title;
+ summary.innerHTML='<h2>订单确认</h2><dl>'+row('订阅账号','<span id="email"></span>')+row('方案',q.name+' · 1 个月')+row('生效时间',q.deferred?time(q.starts):'支付确认后生效')+row('预计到期',q.deferred||q.channels.length?time(q.ends):'实际生效后一个月')+'</dl><div class="row total">应付金额<b>'+money(q.fen)+'</b></div><div id="options"></div>';
+ $('email').textContent=user.email||'尚未登录';const box=$('options');
+ if(q.team){box.innerHTML=note('你正在使用机构席位，由主账号管理续费。')+link('/membership.html','查看我的订阅');return}
+ const closed=!q.channels.length;
+ if(!q.uid){box.innerHTML=note(closed?'当前暂未开放支付。登录后可以保存此订单，不会扣款。':'登录后继续确认订单，系统将保留所选方案。')+link(login,'登录或注册，继续订阅');return}
+ if(q.pending){
+  const p=q.pending;
+  box.innerHTML=note('已有待支付的 '+names[p.plan]+' 订单，继续支付入口于 '+time(p.expires)+' 到期。')+(p.plan!==plan?link(planUrl(p.plan),'查看待支付订单'):q.channels.includes(p.kind)?button('resume','继续'+labels[p.kind]):note('该渠道暂停收款。'))+link('/membership.html','查看全部订单',true);
+  if($('resume'))bind('resume',async()=>openPay(await request('billing/resume',{oid:p.oid}),p.kind));return
+ }
+ if(closed){
+  box.innerHTML=note(q.draft?'订单已保存，尚未扣费或开通。支付开放后可从“我的订阅”继续。':'支付尚未开放。保存订单不会扣款或开通会员，之后可随时取消。')+(q.draft?link('/membership.html','查看已保存订单'):button('draft','保存订阅订单'));
+  if($('draft'))bind('draft',async()=>{await save();await show()})
+ }else{
+  box.innerHTML='<h2>易联达收银台</h2>'+q.channels.map((k,i)=>'<label><input type="radio" name="channel" value="'+k+'" '+(!i?'checked':'')+'>'+labels[k]+'</label>').join('')+note((q.deferred?'已有会员期不会缩短，新周期在现有订阅结束后开始。':'')+'本次仅支付一个月，不自动续费。')+button('payNow','前往支付 '+money(q.fen));
+  bind('payNow',async()=>{
+   const channel=document.querySelector('[name=channel]:checked').value;
+   const oid=await save();
+   let result;
+   try{result=await request('billing/create',{oid,plan,channel,revision:q.rev,fen:q.fen,after:q.deferred?q.starts:0})}
+   catch(e){await show();throw e}
+   await openPay(result,channel)
+  })
+ }
+ if(q.draft){
+  box.insertAdjacentHTML('beforeend',button('cancel','取消已保存的订单','alt')+'<small>订单号 '+q.draft+'</small>');
+  bind('cancel',async()=>{await request('billing/cancel',{oid:q.draft});await show();msg.textContent='已取消保存的订单，没有扣费。'})
+ }
+}
+show().catch(e=>{summary.innerHTML='<p>未能读取订单信息。</p>'+link(planUrl(plan),'重试');msg.textContent=e.message});
+</script></body></html>

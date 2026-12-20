@@ -1,0 +1,143 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AI量化 · CTA 决策工具</title><link rel="preload" as="script" href="/account.js?v=si-data5"><link rel="icon" href="/logo.jpg"><link rel="stylesheet" href="/style.css?v=budget17"><style>
+#xQuick{font-variant-numeric:tabular-nums}
+#xQuick h2{margin:0}
+#xQuick .fundLine,#xQuick .planFoot{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:12px 0;color:#51647b;font-size:14px}
+#xQuick .fundLine a{margin-left:auto;font-weight:600}
+#xQuick .labStats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#xQuick .labStats>div{background:#f4f7fc;padding:12px;min-width:0;overflow-wrap:anywhere}
+#xQuick .labStats strong{display:block;font-size:17px}
+#xQuick .labStats small{font-size:13px}
+#xQuick>p{color:#596b80;margin:10px 0}
+#xQuick details{border:0;border-radius:8px;background:#f5f7fb;padding:0 12px}
+#xQuick summary{font-size:14px;padding:10px 0}
+#xQuick ul{margin:0;padding:0 0 12px 18px;line-height:1.7;font-size:14px}
+#xQuick .planFoot{justify-content:space-between;margin:14px 0;gap:10px}
+#xQuick .planButtons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#xQuick .flowAction{display:contents}
+#xQuick .planButtons button{width:100%;min-height:42px;margin:0;padding:7px 12px;font-size:14px;white-space:nowrap}
+#xQuick .flowAction small{grid-column:1/-1}
+#xQuick .flowAction small:empty{display:none}
+#scoreEvidence .ruleWhy{display:block;font-size:12px;color:#536781;white-space:normal;max-width:30em;margin:4px 0 0 auto}
+@media(max-width:760px){#xQuick .labStats{grid-template-columns:repeat(3,minmax(0,1fr))}#xQuick .labStats>div{padding:8px 5px}#xQuick .labStats strong{font-size:15px}#xQuick .labStats small,#xQuick .planFoot small{font-size:12px}#xQuick .planButtons{width:100%}#xQuick .fundLine{gap:5px 12px;font-size:13px}#xQuick .planButtons button{padding:7px 4px}}
+</style>
+<style>
+#home #activeScoreModel{display:block;width:fit-content;color:#415a78;text-decoration:none;font-size:13px;font-weight:500;margin:0 0 9px;padding:4px 0}
+#home #activeScoreModel:hover,.modelHead a:hover{color:#174bb0}
+#personalModels{margin:22px 0;padding:16px 0;border-block:1px solid #dce4ef}
+#personalModels .modelHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#personalModels h3{margin:0}
+.sessionPref{padding:12px 0 18px;border-bottom:1px solid #dce4ef;margin-bottom:18px}
+ .sessionPref h3{margin:0 0 8px}
+.sessionPref [role=status]{min-height:42px;margin:8px 0 0}
+.sessionPref p,.sessionPref summary,.dayInfo{font-size:13px;line-height:1.6;color:#465c78}
+.dayInfo{grid-column:1/-1;display:block;margin-top:5px}
+#personalModels a,#modelSettings a{font-size:14px;text-decoration:none;color:#2055b0}
+#personalModels .personalChoices,.sessionPref .personalChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#personalModels button,.sessionPref button{display:grid;grid-template-columns:1fr auto;gap:6px;text-align:left;align-content:start;padding:14px;margin:0;height:auto;color:#1d3451;background:#fff;border:1px solid #ccd8e8;border-radius:10px;white-space:normal}
+#personalModels button[aria-pressed=true],.sessionPref button[aria-pressed=true]{border-color:#2454ae;background:#f2f6ff}
+#personalModels button span{color:#2055b0;font-size:12px;white-space:nowrap}
+#personalModels button small{grid-column:1/-1;font-size:13px;color:#526780;font-weight:400;line-height:1.6}
+#personalModels p{font-size:13px;margin:10px 0 0;color:#36557a}
+#personalModels p:empty{display:none}
+@media(max-width:940px){#personalModels .personalChoices,.sessionPref .personalChoices{grid-template-columns:1fr}#personalModels button,.sessionPref button{padding:11px 12px}}
+</style>
+<style>
+ #personalModels .sixModes,.sessionPref .sixModes{grid-template-columns:1fr 1fr;margin-bottom:10px}
+ #personalModels .sixModes button,.sessionPref .sixModes button{display:block;text-align:center}
+ #personalModels #applySix,.sixRun{color:white;background:#2154ae;display:block;width:auto;border:0;padding:10px 14px;white-space:nowrap}
+ #personalModels #applySix:disabled{background:#e3eaf5;color:#51637a}
+ #personalModels .modelHead,.sixPanel .modelHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
+ #personalModels #sixActive{font-size:14px}
+ .sixPanel{margin:12px 0;padding:12px 0;border-block:1px solid #dde5ef;min-width:0;max-width:100%}
+ .sixPanel .sixCell{display:block;padding:6px;border-radius:4px;color:#152c43}
+ .sixOut,.sixOut .researchTable{max-width:100%;overflow:auto}
+ .sixOut td,.sixOut th{white-space:nowrap}
+ </style><style>.smMain #home,#smMain[hidden],#proMode[hidden]{display:none!important}
+#smMain a{text-decoration:none;font-weight:600;color:#2456ae}
+#smMain .smText{background:none;color:#2256af;border:0;padding:8px 0;font-weight:600;font-size:14px}
+#smMain{padding:16px 0 42px;color:#182e4c;font-size:14px;font-variant-numeric:tabular-nums}
+#smMain h2,#smMain h3{margin:8px 0;font-size:17px}
+#smMain h3{font-size:15px}
+#smMain p,#smMain small{color:#566981;line-height:1.65;font-size:13px;margin:8px 0}
+#smMain .smHero,#smMain .smCard,#smMain>details{border:1px solid #d9e2f0;background:white;border-radius:14px;padding:18px;margin:0 0 12px;min-width:0}
+#smMain .smHero{background:linear-gradient(108deg,#fff,#edf4ff);padding:20px 24px}
+#smMain .smGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 12px}
+.smLine,.smDim,.smScore{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.smScore{margin:16px 0;color:#62738b;font-size:13px}
+.smScore strong{display:block;font-size:20px;color:#162f54;margin-top:4px}
+.smHero .smScore strong{font-size:26px;color:#2254af}
+.smDim{padding:10px 0;border-top:1px solid #ebeff6;font-size:13px;color:#536780;flex-wrap:wrap}
+.smDim b{color:#233856}
+#smMain .smGo{border-radius:7px;padding:9px 12px;background:#edf3ff;font-size:13px}
+#smMain .smWhy{border-left:3px solid #7296d6;padding-left:9px;margin:2px 0 13px}
+#smMain select{width:auto;min-width:0;height:40px;font-size:14px}
+.smForm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#smMain .smForm select{width:100%}
+#smMain summary{font-size:14px}
+@media(max-width:760px){
+#smMain{padding-top:10px}#smMain .smCard,#smMain .smHero{padding:14px}
+.smScore strong{font-size:18px}.smForm{grid-template-columns:1fr 1fr}
+.smActive main{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+#smMain .smLine .smText,#smMain .smLine .smGo{width:auto;flex:0 0 auto;white-space:nowrap}
+#smMain .smHint{background:none;border:0;padding:0;margin:2px 0 14px}
+#smMain .smHint summary{font-size:13px;font-weight:500;color:#5a6d87}
+#smMain .smReason p{overflow-wrap:anywhere}
+@media(max-width:760px){#smMain .smHero .smScore strong{font-size:23px}}
+</style><style>
+#proMode,#accountMode{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:auto!important;min-width:0;min-height:34px;height:auto;padding:5px 7px;margin:0;background:transparent;color:#2254aa;border:0;border-radius:7px;font-family:inherit;font-size:13px;line-height:1.4;font-weight:600;white-space:nowrap;box-shadow:none}
+#proMode:hover,#accountMode:hover{background:#e9f0fc}
+@media(max-width:1020px){#proMode{padding:4px;font-size:12px;gap:3px}#proMode svg{display:none}}
+@media(max-width:360px){#proMode{padding-inline:1px}}
+@media(min-width:761px){
+ body .desktopNav .navInner{padding-left:4%;padding-right:calc(4% + 58px)}
+ body #bell,body #inbox{right:calc(max(0px, 50% - 600px) + 4%)}
+}
+@media(min-width:761px) and (max-width:1120px){.desktopNav .navTools .siPlans{display:none}}
+</style><header class="desktopNav">
+<div class="navInner">
+<a class="wordmark" href="#" aria-label="AI量化 首页"><img class="brandMark" alt="AI量化" src="/logo.jpg"></a>
+<nav aria-label="主菜单"><a href="#">评分总览</a><a href="#lab/scan">全局扫描</a><a href="#lab/backtest">策略研究</a><a href="#trade">交易管理</a><a href="#risk">风险管理</a><a href="#macro">宏观数据</a></nav>
+<div class="navTools"><a href="#strategies">☆ 收藏中心</a><a class="siPlans" href="/pricing.html">订阅方案</a><button class="accountAccess">个人中心</button></div></div></header><main><header class="mobileTools"><a class="settingsLink" href="#"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20V9h4v11zm6 0V4h4v16zm6 0V12h4v8z"/></svg>评分</a><a class="settingsLink" href="#lab/scan"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M3 12h18"/></svg>扫描</a><a class="settingsLink" href="#lab/backtest"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>研究</a><a class="settingsLink" href="#trade"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg>交易</a><a class="settingsLink" href="#account"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 8 0 0 1 16 0"/></svg>我的</a></header><nav class="researchNav" aria-label="快捷入口"><a class="wordmark" href="#" aria-label="AI量化 首页"><img class="brandMark" alt="AI量化" src="/logo.jpg"></a>
+<a href="#macro">宏观数据</a><a href="#risk">风险管理</a><a href="#strategies">☆ 收藏</a></nav><div id="research" hidden></div><div id="personalPage" hidden></div><div id="home"><h1>品种评分总览</h1><a href="#account" id="activeScoreModel"></a><p id="status">正在读取合约日线…</p><section><div class="controls"><div class="tabs"><button id="watch" aria-pressed="false">我的自选</button><button id="all" aria-pressed="true">全部品种</button></div><input id="lookup" type="search" aria-label="搜索品种或合约" placeholder="搜索品种或合约"></div>
+<div class="toolbar">
+<div id="signals" role="group" aria-label="Signal 筛选"></div>
+<label class="toggle"><input type="checkbox" id="qualified" aria-label="仅看符合条件">仅看<span>符合条件</span><span>达标</span></label>
+<select id="rankFilter" aria-label="信号变化筛选"><option value="all">全部变化</option><option value="Buy">新转 Buy</option><option value="Sell">新转 Sell</option><option>增强</option><option>减弱</option><option value="持平">强度持平</option><option value="新触发">新触发</option><option>反转</option><option>失效</option><option value="换月">主力换月</option></select>
+<select id="changeSort" aria-label="变化排序"><option value="default">默认排序</option><option value="abs">变化幅度</option><option value="up">上升最多</option><option value="down">下降最多</option></select>
+</div><div class="scoreWrap"><table class="scoreTable"><thead><tr><th aria-label="收藏"></th><th>品种</th><th>Signal</th><th>综合</th><th>日变分</th><th>微观</th><th>中观</th><th>宏观</th><th>近20日</th></tr></thead><tbody id="scoreRows"></tbody></table></div><p id="emptyScores" hidden></p></section></div><div id="analysis" hidden><a href="#">← 评分总览</a><h1 id="heading"></h1><section class="contractTop"><div class="controls"><label>选择合约<select id="symbol"></select></label><button id="fav">收藏</button></div><div id="contractScore"></div>
+<div id="exitPreview" aria-live="polite" style="font-variant-numeric:tabular-nums;margin:10px 0;font-size:14px;line-height:1.7"></div><nav class="contractTabs" aria-label="品种详情"><button id="jumpSignal" data-pane="basis">评分依据</button><button id="jumpHistory" data-pane="past">历史分析</button><button id="jumpExit" data-pane="exits">止盈止损</button><button id="jumpExcel" data-pane="plan">执行计划</button></nav></section>
+<section id="exitPlans" data-view="exits" hidden>
+<p class="paneGuide">比较支撑压力、平台突破与 ATR 方案。选定后可将方向、入场价和止盈止损价带入执行计划。</p>
+<div class="form">
+<div><small>综合信号</small><strong id="exitSignal" style="display:block;margin-top:8px"></strong></div>
+<label>参考入场价<input type="number" id="exitPrice" required></label>
+</div>
+<details><summary>调整计算参数</summary>
+<div class="form">
+<label>区间天数<input type="number" id="rangeDays" min="2" max="40" value="20" required></label>
+<label>平台天数<input type="number" id="platformDays" min="2" max="40" value="5" required></label>
+<label>关键位缓冲（ATR）<input id="paddingATR" type="number" min="0" step="any" value="0.25" required></label>
+<label>ATR 周期<input id="atrDays" type="number" min="2" max="40" value="14" required></label>
+<label>止损倍数<input id="stopATR" type="number" min="0.01" step="any" value="1.5" required></label>
+<label>止盈倍数<input id="targetATR" type="number" min="0.01" step="any" value="3" required></label>
+</div></details>
+<p id="exitStatus" role="status"></p><div id="exitList"></div>
+<small>按同一月份合约的日线测算，默认入场价为最近收盘价。单手风险按止损价成交计算，未计手续费、滑点和跳空。止损否决项需单独确认。</small>
+</section>
+<section data-view="past" hidden><p class="paneGuide">查看主力历史评分、周期共振和退出方案回测。历史评估保留你保存过的各合约记录。</p><div id="axDetail"></div><details><summary>历史参数复测</summary><p class="paneGuide">使用本页设置的止盈止损参数回测历史行情，不修改执行计划。</p><div class="strategyTools"><a id="goLab" href="#lab">进入交易研究 · 模拟复盘 →</a></div></details><details><summary>已保存的历史评估</summary><div id="history"></div></details></section>
+<div id="execution" data-view="plan" hidden></div>
+<section data-view="basis"><div id="scoreEvidence"></div><details id="adjustScore"><summary>调整单项评分与确认止损</summary><p class="paneGuide">调整后可预览综合分。保存评估只记录当前合约的评分与检查结果，交易计划需单独保存。</p><div id="detail"></div><p id="outcome"></p><button id="save">保存当前评估</button></details></section></div><div id="cases" hidden><a href="#strategies">← 收藏中心</a><h1>评分案例</h1><section><label>案例<select id="caseSelect"><option>支撑企稳 · 偏多</option><option>区间整理 · 中性</option><option>平台下破 · 偏空</option></select></label><p>案例中的市场条件和人工判断为演示假设。修改分数可立即试算，使用当前评分权重。</p><label>微观与中观数据<select id="caseData"><option value="">使用案例模拟日线</option></select></label><p id="conditionTrace"></p><div id="caseFields"></div><p id="caseStop"></p></section><section><h2>综合评分</h2><div id="caseSummary"></div></section></div><div id="settings" hidden><a href="#account">← 个人中心</a><h1>因子规则</h1><section id="modelSettings"></section><section id="analyticsSettings"></section><p>调整各项对总分的贡献，50 分为中性，高分偏多，低分偏空。权重自动折算为 100 分；填 0 可停用该项。</p><section><h2>宏观分来源</h2><p id="usedMacro"></p><details id="manualScore"><summary>按品种录入人工分</summary><p>对该品种所有月份合约生效，从所选交易日起沿用，直到下次调整。50 分为中性。</p><form id="macroForm"><div class="form"><label>品种<select id="macroProduct"></select></label><label>生效交易日<input id="macroDay" type="date" required></label><label>月内方向判断<input id="macro0" type="number" min="0" max="100" step="any" placeholder="待评"></label><label>基本面逻辑强度<input id="macro1" type="number" min="0" max="100" step="any" placeholder="待评"></label></div><h3>按宏观条件计算</h3><div class="form" id="conditionPicker"></div><p>利多 +1、中性 0、利空 −1。月内方向按三项均值换算为 0–100；净支持达到两项时逻辑强度计 100 或 0，否则计 50。</p><button type="button" id="applyConditions">按条件填入宏观分</button> <button>保存品种宏观分</button><p id="macroNotice" role="status"></p></form></details></section><div id="advanced"></div><form id="settingsForm"><p><a href="#compare">在历史数据上对比权重方案 →</a></p><div id="ruleWeights"></div><section><h2>首页筛选</h2><label class="toggle"><input type="checkbox" id="expanded">显示所有月份合约（含非主力）</label><label>默认强信号上界（下界为 100 减上界）<input id="defaultCut" required type="number" min="50" max="100" step="0.1"></label></section><div class="actions"><button>保存设置</button><button type="button" id="resetWeights">恢复原表默认值</button></div><p role="status" id="settingsMessage"></p></form></div></main><button id="bell" aria-label="重要提醒" aria-expanded="false">🔔<b hidden></b></button><aside id="inbox" hidden></aside><dialog id="accountDialog"><button id="closeAccount" aria-label="关闭">×</button><div id="accountContent"></div></dialog><button id="saveError" hidden></button><script>
+for(const trigger of document.querySelectorAll('.accountAccess')){
+ trigger.onclick=function(){
+  if(trigger.getAttribute('aria-busy'))return;
+  trigger.setAttribute('aria-busy','true');
+  const pending=trigger.onclick,started=Date.now();
+  const wait=setInterval(()=>{
+   if(trigger.onclick===pending&&Date.now()-started<12000)return;
+   clearInterval(wait);trigger.removeAttribute('aria-busy');
+   if(trigger.onclick!==pending&&!document.getElementById('accountDialog').open)trigger.click();
+  },80);
+ };
+}
+</script><script src="/account.js?v=si-data5"></script></html>

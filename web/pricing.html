@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订阅方案 · SI 量化决策工具</title>
+<link rel="icon" href="/logo.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#162e4b;font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main,nav{width:min(1160px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid #e2e8f1}
+nav,nav a,.row,.action{display:flex;align-items:center}
+nav,.row{justify-content:space-between}
+nav{height:64px}
+a{color:#194da3;text-decoration:none}
+nav a:first-child{font-weight:700;gap:10px;color:#172f50}
+nav img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+nav a:last-child{font-size:14px}
+.intro{text-align:center;padding:48px 0 32px}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(30px,3.2vw,42px);letter-spacing:.03em;line-height:1.3}
+.intro p{margin-top:12px;color:#506480}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+article{background:#fff;border:1px solid #dbe3ef;border-radius:18px;padding:26px 22px;display:flex;flex-direction:column;box-shadow:0 5px 16px #132d5305}
+h2{font-size:22px;line-height:1.4}
+article p{color:#516681;font-size:14px;margin-top:6px}
+.price{margin:20px 0;font-size:39px;line-height:1.3;font-weight:720;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}
+.price small{font-size:14px;color:#5b6d86;font-weight:400;letter-spacing:0;margin-left:6px}
+.price b{font-size:22px;margin-right:3px}
+.row span{font-size:12px;font-weight:600;border-radius:6px;padding:3px 9px;background:#e8f4ef;color:#166952}
+.action{justify-content:center;border-radius:9px;height:42px;background:#f0f3f8;color:#596980;font-size:14px;font-weight:600}
+a.action{background:#e7efff;color:#1a4da3}
+a.action:hover{background:#d8e6ff}
+ul{list-style:none;padding:20px 0 0;margin-top:22px;border-top:1px solid #e5eaf3;font-size:14px}
+li{display:flex;gap:10px;align-items:baseline}
+li+li{margin-top:11px}
+li:before{content:"";width:9px;height:5px;flex:none;border:solid #3367b3;border-width:0 0 2px 2px;transform:translateY(-3px) rotate(-45deg)}
+.pro{background:linear-gradient(146deg,#204889,#122e5a 74%);border-color:#1d4073;color:white;box-shadow:0 10px 26px #17396622}
+.pro .row span{background:#d0e8ff;color:#153b75}
+.pro p,.pro small{color:#d4e4fe}
+.pro ul{border-color:#ffffff38}
+.pro li:before{border-color:#88ceff}
+.pro .action{color:#dfecff;background:#ffffff1c}
+section{margin:42px 0 0}
+section h2{margin-bottom:14px}
+.wrap{border-radius:14px;background:#fff;border:1px solid #dce4f0;overflow:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;white-space:nowrap;text-align:center}
+th,td{padding:14px 16px;border-bottom:1px solid #e9edf4;width:20%}
+thead th{background:#eaf0f9}
+tbody th,thead th:first-child{text-align:left;position:sticky;left:0}
+tbody th{background:white;font-weight:500}
+tr:last-child td,tr:last-child th{border:0}
+td:nth-child(4),th:nth-child(4){color:#174b9b;background:#f0f5ff;font-weight:600}
+thead th:nth-child(4){background:#dce9ff}
+footer{padding:20px 0 48px;color:#566b86;font-size:13px}
+.hint{display:none}
+@media(max-width:1160px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.hint{display:block;color:#586c86;font-size:13px;margin:-7px 0 10px}th,td{padding:12px;font-size:13px}}
+@media(max-width:570px){.intro{padding:30px 0 22px}.intro p{font-size:14px}.grid{grid-template-columns:1fr;gap:14px}article{padding:21px}.price{margin:12px 0;font-size:34px}ul{padding-top:15px;margin-top:16px}li+li{margin-top:7px}nav{height:56px}section{margin-top:28px}}
+
+.compare{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.compare h2{margin:0}
+.switch{display:flex;background:#e3eaf5;border-radius:10px;padding:4px;gap:3px}
+.switch a{font-weight:600;font-size:14px;padding:6px 16px;color:#48607f;border-radius:7px}
+.switch a[aria-current]{background:white;color:#174fa7;box-shadow:0 1px 4px #162e4b1a}
+section{scroll-margin-top:18px}
+#detail{position:relative}
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:10px}
+.jump a{border-radius:8px;background:white;border:1px solid #d7e0ee;padding:5px 14px;font-size:14px}
+.jump a:hover,.switch a:hover{color:#103775;background:#fff}
+.legend{font-size:13px;color:#506480;margin:4px 0 12px}
+.group{margin-top:24px;scroll-margin-top:12px}
+.group h3{font-size:17px;margin-bottom:10px}
+.group h3 span{color:#3764ad;font-size:14px;margin-right:10px;font-variant-numeric:tabular-nums}
+.group a{font-size:13px;margin-bottom:10px}
+.yes{color:#137551;font-size:17px;font-weight:700}
+.no{color:#8190a5}
+#detail td,#detail th{padding:10px 12px}
+#detail .wrap{overflow:visible;border-radius:0}
+#detail thead th{position:sticky;top:0;z-index:2}
+#detail thead th:first-child{z-index:3}
+#detail tbody th{z-index:1}
+.grid+.jumpLink{display:block;margin:22px auto 0;text-align:center;font-weight:600}
+@media(max-width:720px){
+#detail .wrap{overflow:auto;border-radius:12px}
+.compare{display:block}.switch{margin-top:12px}.switch a{flex:1;text-align:center;padding:6px}
+.jump{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.jump a{text-align:center}
+#detail td,#detail th,td,th{white-space:normal;min-width:63px;padding:10px 5px;line-height:1.45}
+#detail tbody th,tbody th,thead th:first-child{min-width:92px;max-width:102px;box-shadow:2px 0 6px #132d5309}
+.group h3{font-size:15px}.group h3 span{margin-right:5px}
+}
+article{position:relative;transition:transform .15s,border-color .15s}
+article:hover,article:focus-within{border-color:#3769ba;transform:translateY(-2px)}
+article{cursor:pointer}
+article:focus-within{outline:3px solid #80aae5;outline-offset:3px}
+.pro a.action,.pro a.action:hover{background:white;color:#19498c}
+.plansNav{display:flex;align-items:center;gap:20px}
+@media(max-width:480px){nav img{display:none}.plansNav{gap:10px}nav a,nav a:first-child,nav a:last-child{font-size:13px}}
+</style>
+</head>
+<body>
+<header><nav><a href="/"><img src="/logo.jpg" alt="">SI 量化决策工具</a><div class="plansNav"><a href="/membership.html">我的订阅</a><a href="/">评分总览 →</a></div></nav></header>
+<main>
+<div class="intro"><h1>订阅方案</h1><p>选择方案，查看权益与生效时间。当前可以保存订单，支付尚未开放。</p></div>
+<div class="grid">
+<article>
+<div class="row"><h2>标准版</h2><span>免费使用</span></div>
+<p>每天快速了解全市场动向</p>
+<div class="price">免费</div>
+<a class="action" href="/checkout.html?plan=standard">使用标准版 →</a>
+<ul><li>全品种行情与每日综合评分</li><li>多空方向与趋势分析</li><li>支撑位与压力位参考</li><li>宏观环境总览</li><li>精选策略与复盘案例</li></ul>
+</article>
+<article>
+<div class="row"><h2>Plus</h2></div>
+<p>为个人交易制定计划、跟踪结果</p>
+<div class="price"><b>¥</b>29.99<small>/ 月</small></div>
+<a class="action" href="/checkout.html?plan=plus">选择 Plus →</a>
+<ul><li>包含标准版全部功能</li><li>评分因子明细与变化追踪</li><li>仓位计算与单品种风险预算</li><li>单品种回测与历史回放</li><li>个人复盘笔记与归因知识库</li></ul>
+</article>
+<article class="pro">
+<div class="row"><h2>Pro</h2><span>推荐</span></div>
+<p>验证交易规则，评估组合风险</p>
+<div class="price"><b>¥</b>188<small>/ 月</small></div>
+<a class="action" href="/checkout.html?plan=pro">选择 Pro →</a>
+<ul><li>包含 Plus 全部功能</li><li>全市场扫描与多品种组合回测</li><li>参数热力图与样本外验证</li><li>组合风险与相关性分析</li><li>宏观联合回测与策略版本管理</li></ul>
+</article>
+<article>
+<div class="row"><h2>机构版</h2></div>
+<p>让投研团队共享策略与研究成果</p>
+<div class="price"><b>¥</b>888<small>/ 月</small></div>
+<a class="action" href="/checkout.html?plan=institution">选择机构版 →</a>
+<ul><li>包含 Pro 全部功能</li><li>5 个席位与团队角色管理</li><li>共享策略库与审核记录</li><li>批量研究任务与定时报告</li><li>评分结果 API 与专属支持</li></ul>
+</article>
+</div>
+<a class="jumpLink" href="#details">查看全部 71 项功能对比 ↓</a>
+<section id="compare">
+<div class="compare"><h2>计划权益对比</h2>
+<div class="switch"><a href="#summary" aria-current="true">简版 · 8 项</a><a href="#details">详细版 · 71 项</a></div></div>
+<div id="brief"><p class="hint">左右滑动查看各版本</p>
+<div class="wrap" tabindex="0" role="region" aria-label="订阅权益对比">
+<table><thead><tr><th>功能</th><th>标准版</th><th>Plus</th><th>Pro</th><th>机构版</th></tr></thead>
+<tbody>
+<tr><th scope="row">历史评分</th><td>近 7 天</td><td>近 1 年</td><td>全部可用历史</td><td>全部可用历史</td></tr>
+<tr><th scope="row">自选品种</th><td>5 个</td><td>不限</td><td>不限</td><td>不限</td></tr>
+<tr><th scope="row">策略收藏</th><td>3 个</td><td>30 个</td><td>300 个</td><td>2,000 个</td></tr>
+<tr><th scope="row">每日回测</th><td>—</td><td>10 次</td><td>200 次</td><td>1,000 次</td></tr>
+<tr><th scope="row">全市场扫描</th><td>示例结果</td><td>每日 3 次</td><td>完整功能</td><td>完整功能</td></tr>
+<tr><th scope="row">模拟跟踪账户</th><td>—</td><td>1 个</td><td>10 个</td><td>50 个</td></tr>
+<tr><th scope="row">风险管理</th><td>基础参考</td><td>单品种</td><td>多品种组合</td><td>团队统一风控</td></tr>
+<tr><th scope="row">账号席位</th><td>1 人</td><td>1 人</td><td>1 人</td><td>5 人</td></tr>
+</tbody></table></div>
+</div>
+<div id="detail" hidden>
+<div class="jump"><a href="#group1">评分</a><a href="#group2">风控</a><a href="#group3">回测</a><a href="#group4">宏观</a><a href="#group5">复盘</a><a href="#group6">协作</a></div>
+<p class="legend">✓ 计划包含　— 暂不包含　各项权益及额度尚未生效</p><p class="hint">左右滑动表格查看各版本</p><div class="group" id="group1"><div class="row"><h3><span>01</span>行情与智能评分</h3><a href="#details">返回分类 ↑</a></div><div class="wrap" role="region" tabindex="0" aria-label="行情与智能评分"><table><thead><tr><th>功能</th><th>标准版</th><th>Plus</th><th>Pro</th><th>机构版</th></tr></thead>
+<tbody>
+<tr><th scope="row">全部品种行情</th><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">每日综合评分</th><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">多空方向判断</th><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">评分因子明细</th><td>部分</td><td>完整</td><td>完整</td><td>完整</td></tr>
+<tr><th scope="row">历史评分查询</th><td>近 7 天</td><td>近 1 年</td><td>全部可用历史</td><td>全部可用历史</td></tr>
+<tr><th scope="row">自选品种</th><td>5 个</td><td>不限</td><td>不限</td><td>不限</td></tr>
+<tr><th scope="row">评分变化追踪</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">自定义因子权重</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td>基础</td><td>完整</td><td>完整</td></tr>
+<tr><th scope="row">自定义评分模型</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">多模型同时对照</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+</tbody></table></div></div>
+<div class="group" id="group2"><div class="row"><h3><span>02</span>交易决策与风险管理</h3><a href="#details">返回分类 ↑</a></div><div class="wrap" role="region" tabindex="0" aria-label="交易决策与风险管理"><table><thead><tr><th>功能</th><th>标准版</th><th>Plus</th><th>Pro</th><th>机构版</th></tr></thead>
+<tbody>
+<tr><th scope="row">品种趋势分析</th><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">支撑位与压力位</th><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">入场、止损与止盈参考</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">仓位计算</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">每日交易计划</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">主力换月提醒</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">单品种风险预算</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">多品种相关性分析</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">组合风险管理</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">资金动态分配</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">多账户风险汇总</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">团队统一风控规则</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+</tbody></table></div></div>
+<div class="group" id="group3"><div class="row"><h3><span>03</span>策略研究与回测</h3><a href="#details">返回分类 ↑</a></div><div class="wrap" role="region" tabindex="0" aria-label="策略研究与回测"><table><thead><tr><th>功能</th><th>标准版</th><th>Plus</th><th>Pro</th><th>机构版</th></tr></thead>
+<tbody>
+<tr><th scope="row">内置策略案例</th><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">单品种历史回放</th><td>案例体验</td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">单品种策略回测</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td>近 1 年</td><td>全部可用历史</td><td>全部可用历史</td></tr>
+<tr><th scope="row">每日回测次数</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td>10 次</td><td>200 次</td><td>1,000 次</td></tr>
+<tr><th scope="row">自定义出入场规则</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td>基础</td><td>完整</td><td>完整</td></tr>
+<tr><th scope="row">全市场策略扫描</th><td>示例结果</td><td>每日 3 次</td><td>完整功能</td><td>完整功能</td></tr>
+<tr><th scope="row">规则有效性统计</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">参数热力图</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">参数敏感性分析</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">多策略方案对照</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">多品种组合回测</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">手续费与滑点压力测试</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">样本外验证</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">批量研究任务</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">自定义因子接入</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+</tbody></table></div></div>
+<div class="group" id="group4"><div class="row"><h3><span>04</span>宏观数据与基本面</h3><a href="#details">返回分类 ↑</a></div><div class="wrap" role="region" tabindex="0" aria-label="宏观数据与基本面"><table><thead><tr><th>功能</th><th>标准版</th><th>Plus</th><th>Pro</th><th>机构版</th></tr></thead>
+<tbody>
+<tr><th scope="row">宏观环境总览</th><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">主要宏观指标</th><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">品种宏观评分</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">宏观指标历史走势</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td>近 1 年</td><td>全部可用历史</td><td>全部可用历史</td></tr>
+<tr><th scope="row">自定义宏观因子</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">宏观因子权重配置</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">技术面与宏观联合回测</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">宏观因子贡献分析</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">团队共享宏观模型</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">私有数据源接入</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+</tbody></table></div></div>
+<div class="group" id="group5"><div class="row"><h3><span>05</span>策略收藏、模拟与复盘</h3><a href="#details">返回分类 ↑</a></div><div class="wrap" role="region" tabindex="0" aria-label="策略收藏、模拟与复盘"><table><thead><tr><th>功能</th><th>标准版</th><th>Plus</th><th>Pro</th><th>机构版</th></tr></thead>
+<tbody>
+<tr><th scope="row">策略收藏</th><td>3 个</td><td>30 个</td><td>300 个</td><td>2,000 个</td></tr>
+<tr><th scope="row">每日决策记录</th><td>7 天</td><td>1 年</td><td>长期</td><td>长期</td></tr>
+<tr><th scope="row">交易复盘</th><td>案例体验</td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">个人交易笔记</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">盈亏归因分析</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td>基础</td><td>深度</td><td>深度</td></tr>
+<tr><th scope="row">归因知识库</th><td>只读案例</td><td>个人版</td><td>完整版</td><td>团队版</td></tr>
+<tr><th scope="row">策略版本管理</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">影子账户模拟跟踪</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td>1 个</td><td>10 个</td><td>50 个</td></tr>
+<tr><th scope="row">多策略净值对比</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">自动生成复盘报告</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">团队策略共享与审核</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+</tbody></table></div></div>
+<div class="group" id="group6"><div class="row"><h3><span>06</span>数据服务与团队协作</h3><a href="#details">返回分类 ↑</a></div><div class="wrap" role="region" tabindex="0" aria-label="数据服务与团队协作"><table><thead><tr><th>功能</th><th>标准版</th><th>Plus</th><th>Pro</th><th>机构版</th></tr></thead>
+<tbody>
+<tr><th scope="row">账号席位</th><td>1 人</td><td>1 人</td><td>1 人</td><td>5 人</td></tr>
+<tr><th scope="row">云端同步</th><td>基础</td><td>完整</td><td>完整</td><td>完整</td></tr>
+<tr><th scope="row">邮件提醒</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">飞书消息推送</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">研究结果导出</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">Excel / PDF 研究报告</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">定时生成研究报告</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">评分结果 API</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">团队成员管理</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">分角色权限</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">团队共享策略库</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">操作审计</th><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="no" role="img" aria-label="不包含">—</span></td><td><span class="yes" role="img" aria-label="包含">✓</span></td></tr>
+<tr><th scope="row">技术支持</th><td>自助</td><td>普通</td><td>优先</td><td>专属</td></tr>
+</tbody></table></div></div>
+</div></section>
+<script>
+document.querySelectorAll('article').forEach(card=>card.addEventListener('click',event=>{
+ if(!event.target.closest('a')&&!window.getSelection().toString())card.querySelector('.action').click();
+}));
+function comparePlans(){
+ const hash=location.hash, group=/^#group[1-6]$/.test(hash);
+ const full=hash==='#details'||group;
+ document.getElementById('brief').hidden=full;
+ document.getElementById('detail').hidden=!full;
+ document.querySelectorAll('.switch a').forEach(a=>{
+  if(a.hash===(full?'#details':'#summary'))a.setAttribute('aria-current','true');
+  else a.removeAttribute('aria-current');
+ });
+ if(group||full||hash==='#summary')document.getElementById(group?hash.slice(1):'compare').scrollIntoView();
+}
+window.addEventListener('hashchange',comparePlans);
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)comparePlans()}));
+comparePlans();
+</script>
+<footer>上述额度尚未生效，正式开放时以届时公布的权益为准。所有版本均不提供实盘下单。</footer>
+</main><script>
+fetch('/api/billing/public',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ if(!d.plans?.length)return;
+ document.querySelector('.intro p').textContent='按月订阅，到期不自动扣费。未开放方案仅展示计划权益。';
+ document.querySelector('footer').textContent='可在个人中心查看订单和有效期。所有版本均不提供实盘下单。';
+ ['standard','plus','pro','institution'].forEach((k,i)=>{
+ const a=document.querySelectorAll('article')[i].querySelector('.action');
+ if(i&&d.plans.includes(k))a.textContent=(d.plan===k?'续订':'订阅')+' '+['','Plus','Pro','机构版'][i]+' →';
+ });
+ document.querySelector('.legend').textContent='✓ 包含　— 不包含　未开放方案仅供预览';
+}).catch(()=>{});
+</script></body></html>

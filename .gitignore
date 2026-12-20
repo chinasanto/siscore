@@ -1,0 +1,14 @@
+.env*
+*.key
+*.pem
+*.sqlite*
+*.db*
+*.log
+__pycache__/
+outputs/
+private/
+data/
+*.env
+*.gz
+*.csv
+credentials*.json
